@@ -45,6 +45,8 @@ export function CVValidationForm() {
   const updateFilePathMutation = api.cv.updateFilePath.useMutation();
   const validateMutation = api.cv.validate.useMutation();
 
+  const [submissionId, setSubmissionId] = useState<string | null>(null);
+
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
