@@ -6,6 +6,22 @@ import { Button } from "~/components/ui/button";
 import { CheckCircle, XCircle, FileText, Calendar, User, Mail } from "lucide-react";
 import Link from "next/link";
 
+interface Submission {
+  id: string;
+  fullName: string;
+  email: string;
+  phone?: string;
+  skills?: string;
+  validationResult?: {
+    isValid: boolean;
+    nameMatch: boolean;
+    emailMatch: boolean;
+    phoneMatch: boolean;
+    skillsMatch: boolean;
+    confidence: number;
+  };
+}
+
 export function DashboardContent() {
   const { data: submissions, isLoading, error } = api.cv.getUserSubmissions.useQuery();
 
@@ -54,7 +70,7 @@ export function DashboardContent() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {submissions.map((submission) => (
+        {submissions.map((submission: Submission) => (
           <Card key={submission.id} className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="flex items-center justify-between">
